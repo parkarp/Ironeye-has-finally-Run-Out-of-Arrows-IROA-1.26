@@ -10,8 +10,8 @@ Extract the ZIP. Open PowerShell 7.4 or newer in the extracted folder and run th
 pwsh -NoProfile -File .\Build-MoreWeaponsCompatibility.ps1 -MoreWeaponsPath 'D:\Mods\MoreWeapons v1.02' -GamePath 'D:\SteamLibrary\steamapps\common\ELDEN RING NIGHTREIGN\Game' -SmithboxPath 'D:\Tools\Smithbox\win-x64'
 ```
 
-For Seamless Co-op, add `-SeamlessDll 'D:\Mods\SeamlessCoop\nrsc.dll'` and `-Savefile 'NR0000.co2'` if that is the save selected in your co-op profile. Omitting `-Savefile` leaves it unset.
+For Seamless Co-op, add `-SeamlessDll 'D:\Mods\SeamlessCoop\nrsc.dll'` to generate the co-op profile alongside the solo profile. The default leaves the save selection to ME3.
 
-Open `MoreWeapons-Ready/IroneyeRunOutofArrows-MoreWeapons.me3` directly with ME3. Launch that profile by itself. It already enables both mods, with the five shared assets merged once and the remaining MoreWeapons assets loaded separately. The original standalone IROA profile is still available for playing without MoreWeapons.
+Open `MoreWeapons-Ready/IroneyeRunOutofArrows-MoreWeapons.me3` for solo or `MoreWeapons-Ready/IroneyeRunOutofArrows-MoreWeapons-SeamlessCoop.me3` for Seamless Co-op. Each profile loads the merged IROA files and the remaining MoreWeapons assets. The original standalone IROA profile also works on its own.
 
 The generated profile uses local hard links for unchanged MoreWeapons files where possible and local copies otherwise. If you update either mod, build a fresh profile in a new output folder with `-Destination`. The builder checks for the supported game and MoreWeapons versions and stops if the inputs differ from the tested versions.

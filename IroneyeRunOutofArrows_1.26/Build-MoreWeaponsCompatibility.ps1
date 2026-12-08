@@ -175,10 +175,7 @@ path = "MoreWeapons-Assets"
 id = "IroneyeRunOutofArrows"
 path = "IroneyeRunOutofArrows"
 '@
-if ($SeamlessDll) {
-    $profile += @('', '[[natives]]', "path = $(TomlString $SeamlessDll)", 'load_early = true')
-}
-$profile += @'
+$natives = @'
 
 [[natives]]
 path = "IroneyeRunOutofArrows/natives/IroneyeNativeHudRenderer.dll"
@@ -191,6 +188,12 @@ path = "MoreWeapons-Assets/dll/custom_drop_fxrs.dll"
 path = "IroneyeRunOutofArrows/natives/IroneyeRework.dll"
 '@
 $me3 = Join-Path $destinationFull 'IroneyeRunOutofArrows-MoreWeapons.me3'
-$profile | Set-Content -LiteralPath $me3 -Encoding utf8
+($profile + $natives) | Set-Content -LiteralPath $me3 -Encoding utf8
 Write-Host "Ready: $me3"
+if ($SeamlessDll) {
+    $coop = $profile + @('', '[[natives]]', "path = $(TomlString $SeamlessDll)", 'load_early = true') + $natives
+    $coopProfile = Join-Path $destinationFull 'IroneyeRunOutofArrows-MoreWeapons-SeamlessCoop.me3'
+    $coop | Set-Content -LiteralPath $coopProfile -Encoding utf8
+    Write-Host "Ready: $coopProfile"
+}
 Write-Host "MoreWeapons assets reused locally: $linked linked, $copied copied."
